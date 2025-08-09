@@ -91,14 +91,6 @@ class OptionsFlowDict(TypedDict):
     update_interval: int
 
 
-type JsonDict = Mapping[
-    str,
-    bool | float | int | str | list[str] | list[AlarmJsonDict] | list[TimerJsonDict],
-]
-
-type GoogleHomeConfigEntry = ConfigEntry[None]
-
-
 class BTJsonDict(TypedDict, total=False):
     """Typed dict for JSON representation of BT items returned by Google Home API"""
 
@@ -110,6 +102,13 @@ class BTJsonDict(TypedDict, total=False):
     expected_profiles: int
     name: str | None
 
+
+type JsonDict = Mapping[
+    str,
+    bool | float | int | str | list[str] | list[AlarmJsonDict] | list[TimerJsonDict] | list[BTJsonDict],
+]
+
+type GoogleHomeConfigEntry = ConfigEntry[None]
 
 class GoogleHomeBTDeviceDict(TypedDict):
     """Typed dict representation of Google Home bluetooth device"""

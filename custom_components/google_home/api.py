@@ -316,7 +316,7 @@ class GlocaltokensApiClient:
             )
 
     async def update_bluetooth_list(self, device: GoogleHomeDevice) -> GoogleHomeDevice:
-        """Fetches bluettooth items list from google device"""
+        """Fetches bluetooth items list from Google device"""
 
         _LOGGER.info("Reading bluetooth info for %s", device.name)
 
@@ -328,7 +328,7 @@ class GlocaltokensApiClient:
         )
 
         if response is not None:
-            device.set_bt(cast(list[BTJsonDict], response))
+            device.set_bt(cast("list[BTJsonDict]", response))
 
             _LOGGER.debug(
                 "Successfully retrieved some data from %s. Response: %s",
