@@ -399,7 +399,7 @@ class GoogleHomeBTDevicesSensor(GoogleHomeBaseEntity):
         client: GlocaltokensApiClient,
         device_id: str,
         device_name: str,
-        device_model: str,
+        device_model: str | None,
         mac: str,
         mac_id: str,
     ):
@@ -441,7 +441,7 @@ class GoogleHomeIrkBTDevicesSensor(GoogleHomeBaseEntity):
         client: GlocaltokensApiClient,
         device_id: str,
         device_name: str,
-        device_model: str,
+        device_model: str | None,
         irk: bytes,
         irk_id: str,
     ):
