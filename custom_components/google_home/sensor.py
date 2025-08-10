@@ -433,7 +433,7 @@ class GoogleHomeBTDevicesSensor(GoogleHomeBaseEntity):
 
 
 class GoogleHomeIrkBTDevicesSensor(GoogleHomeBaseEntity):
-    """Google Home Alarms sensor."""
+    """Sensor for IRK-based Bluetooth devices."""
 
     _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
 
