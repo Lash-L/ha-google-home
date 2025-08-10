@@ -125,7 +125,7 @@ class GoogleHomeFlowHandler(ConfigFlow, domain=DOMAIN):
         config_entry: GoogleHomeConfigEntry,
     ) -> GoogleHomeOptionsFlowHandler:
         """Handle options flow."""
-        return GoogleHomeOptionsFlowHandler(config_entry)
+        return GoogleHomeOptionsFlowHandler()
 
     async def _show_config_form(self) -> ConfigFlowResult:
         """Show the configuration form to edit login information."""
@@ -165,12 +165,10 @@ class GoogleHomeFlowHandler(ConfigFlow, domain=DOMAIN):
 class GoogleHomeOptionsFlowHandler(OptionsFlow):
     """Config flow options handler for GoogleHome."""
 
-    def __init__(self, config_entry: GoogleHomeConfigEntry):
-        """Initialize options flow."""
-        # Cast from MappingProxy to dict to allow update.
-        self.options = dict(config_entry.options)
 
-    async def async_step_init(self, user_input=None) -> ConfigFlowResult:
+    async def async_step_init(
+        self
+    ) -> ConfigFlowResult:
         """Manage the options."""
         return self.async_show_menu(
             step_id="init", menu_options=["global", "bluetooth"]
