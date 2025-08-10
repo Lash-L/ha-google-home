@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 import logging
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Self, Any
 
 from requests.exceptions import RequestException
 import voluptuous as vol
@@ -126,7 +126,7 @@ class GoogleHomeFlowHandler(ConfigFlow, domain=DOMAIN):
         config_entry: GoogleHomeConfigEntry,
     ) -> GoogleHomeOptionsFlowHandler:
         """Handle options flow."""
-        return GoogleHomeOptionsFlowHandler()
+        return GoogleHomeOptionsFlowHandler(config_entry)
 
     async def _show_config_form(self) -> ConfigFlowResult:
         """Show the configuration form to edit login information."""
@@ -170,6 +170,11 @@ class GoogleHomeFlowHandler(ConfigFlow, domain=DOMAIN):
 class GoogleHomeOptionsFlowHandler(OptionsFlow):
     """Config flow options handler for GoogleHome."""
 
+    def __init__(self, config_entry: GoogleHomeConfigEntry) -> None:
+        """Initialize options flow."""
+        self.config_entry = config_entry
+        # Copy current options so we can modify them
+        self.options: dict[str, Any] = dict(config_entry.options)
 
     async def async_step_init(self) -> ConfigFlowResult:
         """Manage the options."""
