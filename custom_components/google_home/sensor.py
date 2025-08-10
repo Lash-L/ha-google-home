@@ -393,7 +393,7 @@ class GoogleHomeTimersSensor(GoogleHomeBaseEntity):
 
 
 class GoogleHomeBTDevicesSensor(GoogleHomeBaseEntity):
-    """Google Home Alarms sensor."""
+    """Sensor for Bluetooth devices detected by Google Home."""
 
     _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
 
