@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = ">=3.13.2"
 
 [[package]]
@@ -728,6 +728,7 @@ wheels = [
 name = "google-home"
 source = { editable = "." }
 dependencies = [
+    { name = "bluetooth-data-tools" },
     { name = "glocaltokens" },
     { name = "homeassistant" },
 ]
@@ -747,6 +748,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "bluetooth-data-tools", specifier = ">=1.19.3" },
     { name = "glocaltokens", specifier = ">=0.7.6" },
     { name = "homeassistant", specifier = "==2025.7.0" },
 ]
