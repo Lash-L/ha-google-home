@@ -12,6 +12,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_MAC
 from homeassistant.core import callback
+from homeassistant.helpers import selector
 
 if TYPE_CHECKING:
     from homeassistant.data_entry_flow import FlowResult
@@ -133,9 +134,13 @@ class GoogleHomeFlowHandler(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=vol.Schema(
                 {
-                    vol.Optional(CONF_USERNAME): str,
-                    vol.Optional(CONF_PASSWORD): str,
-                    vol.Optional(CONF_MASTER_TOKEN): str,
+                    vol.Optional(CONF_USERNAME): selector.TextSelector(),
+                    vol.Optional(CONF_PASSWORD): selector.TextSelector(
+                        selector.TextSelectorConfig(
+                            type=selector.TextSelectorType.PASSWORD
+                        )
+                    ),
+                    vol.Optional(CONF_MASTER_TOKEN): selector.TextSelector(),
                 }
             ),
             errors=self._errors,
@@ -166,9 +171,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
     """Config flow options handler for GoogleHome."""
 
 
-    async def async_step_init(
-        self
-    ) -> ConfigFlowResult:
+    async def async_step_init(self) -> ConfigFlowResult:
         """Manage the options."""
         return self.async_show_menu(
             step_id="init", menu_options=["global", "bluetooth"]
@@ -176,7 +179,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
 
     async def async_step_global(
         self, user_input: dict[str, str] | None = None
-    ) -> FlowResult:
+    ) -> ConfigFlowResult:
         """Manage the global options."""
         if user_input is not None:
             self.options.update(user_input)
@@ -192,7 +195,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
                 title=self.config_entry.data.get(CONF_USERNAME), data=self.options
             )
         return self.async_show_form(
-            step_id="init",
+            step_id="global",
             data_schema=vol.Schema(
                 {
                     vol.Optional(
@@ -200,13 +203,21 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
                         default=self.config_entry.options.get(
                             CONF_UPDATE_INTERVAL, UPDATE_INTERVAL
                         ),
-                    ): int,
+                    ): selector.NumberSelector(
+                        selector.NumberSelectorConfig(
+                            min=5, max=3600, step=1, unit_of_measurement="seconds"
+                        )
+                    ),
                     vol.Optional(
                         CONF_BT_UPDATE_INTERVAL,
                         default=self.config_entry.options.get(
                             CONF_BT_UPDATE_INTERVAL, BT_UPDATE_INTERVAL
                         ),
-                    ): int,
+                    ): selector.NumberSelector(
+                        selector.NumberSelectorConfig(
+                            min=5, max=3600, step=1, unit_of_measurement="seconds"
+                        )
+                    ),
                 }
             ),
         )
