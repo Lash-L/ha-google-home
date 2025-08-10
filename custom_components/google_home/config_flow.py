@@ -13,10 +13,6 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFl
 from homeassistant.const import CONF_MAC
 from homeassistant.core import callback
 from homeassistant.helpers import selector
-
-if TYPE_CHECKING:
-    from homeassistant.data_entry_flow import FlowResult
-
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .api import GlocaltokensApiClient
@@ -230,7 +226,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
     async def async_step_bluetooth(
         self,
         user_input: dict[str, str] | None = None,  # pylint: disable=unused-argument
-    ) -> FlowResult:
+    ) -> ConfigFlowResult:
         """Manage the options."""
         return self.async_show_menu(
             step_id="bluetooth",
@@ -239,7 +235,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
 
     async def async_step_add_irk(
         self, user_input: dict[str, str] | None = None
-    ) -> FlowResult:
+    ) -> ConfigFlowResult:
         """Manage the options."""
         if user_input is not None:
             irk_list = self.options.get(CONF_BLUETOOTH, {}).get(CONF_IRK, [])
@@ -262,7 +258,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
 
     async def async_step_add_mac(
         self, user_input: dict[str, str] | None = None
-    ) -> FlowResult:
+    ) -> ConfigFlowResult:
         """Manage the options."""
         if user_input is not None:
             irk_list = self.options.get(CONF_BLUETOOTH, {}).get(CONF_IRK, [])
@@ -285,7 +281,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
 
     async def async_step_remove_mac(
         self, user_input: dict[str, str] | None = None
-    ) -> FlowResult:
+    ) -> ConfigFlowResult:
         """Manage the removal of MAC addresses."""
         if user_input is not None:
             mac_to_remove = user_input.get(CONF_MAC_IDENTIFIER)
@@ -320,7 +316,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
 
     async def async_step_remove_irk(
         self, user_input: dict[str, str] | None = None
-    ) -> FlowResult:
+    ) -> ConfigFlowResult:
         """Manage the removal of irk addresses."""
         if user_input is not None:
             irk_to_remove = user_input.get(CONF_IRK_IDENTIFIER)
