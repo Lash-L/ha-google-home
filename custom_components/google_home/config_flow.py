@@ -170,7 +170,7 @@ class GoogleHomeOptionsFlowHandler(OptionsFlow):
         """Initialize options flow."""
         self.config_entry = config_entry
         # Copy current options so we can modify them
-        self.options: dict[str, Any] = dict(config_entry.options)
+        self.options: dict[str, Any] = dict(config_entry.options)  # type: ignore[explicit-any]
 
     async def async_step_init(self) -> ConfigFlowResult:
         """Manage the options."""
