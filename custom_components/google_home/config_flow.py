@@ -12,6 +12,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_MAC
 from homeassistant.core import callback
+
 if TYPE_CHECKING:
     from homeassistant.data_entry_flow import FlowResult
 
