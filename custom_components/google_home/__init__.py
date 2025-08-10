@@ -136,7 +136,7 @@ async def async_update_entry(hass: HomeAssistant, entry: GoogleHomeConfigEntry) 
     bt_coordinator: DataUpdateCoordinator[list[GoogleHomeDevice]] = hass.data[DOMAIN][
         entry.entry_id
     ][BT_COORDINATOR]
-    bt_coordinator.update_interval = timedelta(seconds=bt_update_interval)
+    bt_coordinator.update_interval = timedelta(seconds=bt_update_interval)  # type: ignore[misc]
     _LOGGER.debug(
         "Coordinator update interval is: %s", timedelta(seconds=bt_update_interval)
     )
