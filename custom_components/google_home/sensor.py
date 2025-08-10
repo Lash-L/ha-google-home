@@ -139,9 +139,7 @@ async def async_setup_entry(
         SERVICE_DELETE_ALARM,
         {
             vol.Required(SERVICE_ATTR_ALARM_ID): cv.string,  # type: ignore[dict-item]
-            vol.Optional(
-                SERVICE_ATTR_SKIP_REFRESH
-            ): cv.boolean,  # type: ignore[dict-item]
+            vol.Optional(SERVICE_ATTR_SKIP_REFRESH): cv.boolean,  # type: ignore[dict-item]
         },
         GoogleHomeAlarmsSensor.async_delete_alarm,
     )
@@ -150,9 +148,7 @@ async def async_setup_entry(
         SERVICE_DELETE_TIMER,
         {
             vol.Required(SERVICE_ATTR_TIMER_ID): cv.string,  # type: ignore[dict-item]
-            vol.Optional(
-                SERVICE_ATTR_SKIP_REFRESH
-            ): cv.boolean,  # type: ignore[dict-item]
+            vol.Optional(SERVICE_ATTR_SKIP_REFRESH): cv.boolean,  # type: ignore[dict-item]
         },
         GoogleHomeTimersSensor.async_delete_timer,
     )
@@ -407,6 +403,7 @@ class GoogleHomeBTDevicesSensor(GoogleHomeBaseEntity):
         mac: str,
         mac_id: str,
     ):
+        """Initialize the Bluetooth devices sensor entity."""
         super().__init__(coordinator, client, device_id, device_name, device_model)
         self.mac = mac
         self.mac_id = mac_id
@@ -423,6 +420,7 @@ class GoogleHomeBTDevicesSensor(GoogleHomeBaseEntity):
 
     @property
     def state(self) -> int | str | None:
+        """Return the signal strength (RSSI) of the Bluetooth device, or None if unavailable."""
         device = self.get_device()
         if not device:
             return None
@@ -447,6 +445,7 @@ class GoogleHomeIrkBTDevicesSensor(GoogleHomeBaseEntity):
         irk: bytes,
         irk_id: str,
     ):
+        """Initialize the IRK-based Bluetooth devices sensor entity."""
         super().__init__(coordinator, client, device_id, device_name, device_model)
         self.irk = irk
         self.irk_id = irk_id
@@ -464,6 +463,7 @@ class GoogleHomeIrkBTDevicesSensor(GoogleHomeBaseEntity):
 
     @property
     def state(self) -> int | str | None:
+        """Return the signal strength (RSSI) for IRK-based Bluetooth device, or None if unavailable."""
         device = self.get_device()
         if not device:
             return None

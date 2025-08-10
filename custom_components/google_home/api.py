@@ -170,12 +170,8 @@ class GlocaltokensApiClient:
         )
 
     async def update_google_devices_bt_information(self) -> list[GoogleHomeDevice]:
-        """Retrieves devices from glocaltokens and
-        fetches alarm/timer data from each of the device
-        """
-
+        """Retrieve devices from glocaltokens and fetch alarm/timer data from each device."""
         devices = await self.get_google_devices()
-
         # Gives the user a warning if the device is offline
         for device in devices:
             if not device.ip_address and device.available:
@@ -189,14 +185,11 @@ class GlocaltokensApiClient:
                     ),
                     device.name,
                 )
-
-        coordinator_data = [
+        return [
             await self.update_bluetooth_list(device)
             for device in devices
             if device.ip_address and device.auth_token
         ]
-
-        return coordinator_data
 
     async def collect_data_from_endpoints(
         self, device: GoogleHomeDevice
@@ -316,8 +309,7 @@ class GlocaltokensApiClient:
             )
 
     async def update_bluetooth_list(self, device: GoogleHomeDevice) -> GoogleHomeDevice:
-        """Fetches bluetooth items list from Google device"""
-
+        """Fetch bluetooth items list from Google device."""
         _LOGGER.info("Reading bluetooth info for %s", device.name)
 
         response = await self.request(

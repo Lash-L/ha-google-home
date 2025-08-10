@@ -36,7 +36,7 @@ from .const import (
 from .exceptions import InvalidMasterToken
 
 if TYPE_CHECKING:
-    from .types import ConfigFlowDict, GoogleHomeConfigEntry, OptionsFlowDict
+    from .types import ConfigFlowDict, GoogleHomeConfigEntry
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
 
